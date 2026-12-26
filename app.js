@@ -204,30 +204,103 @@ const IMPORTERS = {
 const HERO_LANG = {
   EN: {
     kicker: 'Made in Alonte (Vicenza), Italy Since 1963',
-    heading: 'Agricultural Mulchers, Power Harrows & Soil Implements Built for Heavy Work.',
-    subtitle: 'Fixed and folding rotary harrows, flail shredders, high-body mulchers, rotary hoes, stone buriers, and subsoilers engineered in-house for 30 to 400 HP tractors.',
-    cta: 'Explore All 13 Product Lines'
+    cta: 'Explore All 13 Product Lines',
+    slides: [
+      {
+        line1: 'Italian Mulchers & Mowers',
+        line2: 'Built for Farms & Orchards.',
+        subtitle: 'Compact and medium flail shredders engineered in Vicenza for clean vineyard, orchard, and pasture care.',
+        bullet: 'Vineyard, Orchard & Pasture Flail Mulchers'
+      },
+      {
+        line1: 'Precision Rotary Harrows',
+        line2: 'for Single-Pass Seedbeds.',
+        subtitle: 'In-house multi-speed gearboxes and rear packer rollers built for tractors from 50 to 400 HP.',
+        bullet: 'Fixed & Folding Rotary Power Harrows (50 - 400 HP)'
+      },
+      {
+        line1: 'Hydraulic Folding Implements',
+        line2: 'for High-Output Contractors.',
+        subtitle: 'Wide folding power harrows, stalk choppers, and deep subsoilers with safe road transport width.',
+        bullet: 'Broadacre Stalk Mulchers, Rotary Hoes & Subsoilers'
+      }
+    ]
   },
   IT: {
     kicker: 'Costruito ad Alonte (Vicenza), Italia dal 1963',
-    heading: 'Trinciatrici, Erpici Rotanti e Macchine Agricole per Lavorazioni Gravose.',
-    subtitle: 'Erpici rotanti fissi e pieghevoli, trinciasarmenti, trinciastocchi, zappatrici, interrasassi e ripuntatori progettati internamente per trattori da 30 a 400 CV.',
-    cta: 'Scopri Tutte le 13 Gamme'
+    cta: 'Scopri Tutte le 13 Gamme',
+    slides: [
+      {
+        line1: 'Trinciatrici e Trinciasarmenti',
+        line2: 'per Vigneti, Frutteti e Prati.',
+        subtitle: 'Trinciatrici compatte e medie progettate a Vicenza per una gestione pulita del verde agricolo.',
+        bullet: 'Trinciasarmenti per Vigneti, Frutteti e Pascoli'
+      },
+      {
+        line1: 'Erpici Rotanti di Precisione',
+        line2: 'per Letti di Semina Uniformi.',
+        subtitle: 'Scatole ingranaggi multispeed e rulli posteriori costruiti internamente per trattori da 50 a 400 CV.',
+        bullet: 'Erpici Rotanti Fissi e Pieghevoli (50 - 400 CV)'
+      },
+      {
+        line1: 'Macchine Pieghevoli Idrauliche',
+        line2: 'per Grandi Aziende e Contoterzi.',
+        subtitle: 'Erpici pieghevoli, trinciastocchi e ripuntatori ad alta resa con ingombro stradale ridotto.',
+        bullet: 'Trinciastocchi, Zappatrici, Interrasassi e Ripuntatori'
+      }
+    ]
   },
   DE: {
     kicker: 'Gefertigt in Alonte (Vicenza), Italien seit 1963',
-    heading: 'Mulcher, Kreiseleggen und Bodenbearbeitungsmaschinen für den Profi-Einsatz.',
-    subtitle: 'Starre und klappbare Kreiseleggen, Mulchgeräte, Forstmulcher, Bodenfräsen, Umkehrfräsen und Tiefenlockerer für Traktoren von 30 bis 400 PS.',
-    cta: 'Alle 13 Produktlinien Ansehen'
+    cta: 'Alle 13 Produktlinien Ansehen',
+    slides: [
+      {
+        line1: 'Italienische Mulchgeräte',
+        line2: 'für Weinbau, Obst und Weide.',
+        subtitle: 'Kompakte und mittlere Schlegelmulcher aus Vicenza für saubere Flächenpflege im Dauereinsatz.',
+        bullet: 'Schlegelmulcher für Weinberge, Obstbau und Weiden'
+      },
+      {
+        line1: 'Präzise Kreiseleggen für',
+        line2: 'Optimale Saatbettbereitung.',
+        subtitle: 'Eigene Schaltgetriebe und Nachlaufwalzen, ausgelegt für Traktoren von 50 bis 400 PS.',
+        bullet: 'Starre und Klappbare Kreiseleggen (50 - 400 PS)'
+      },
+      {
+        line1: 'Hydraulisch Klappbare Technik',
+        line2: 'für Lohnunternehmer & Betriebe.',
+        subtitle: 'Schlagkräftige Kreiseleggen, Stoppelmulcher und Tiefenlockerer mit sicherer Transportbreite.',
+        bullet: 'Großflächenmulcher, Bodenfräsen und Tiefenlockerer'
+      }
+    ]
   },
   FR: {
     kicker: 'Fabriqué à Alonte (Vicenza), Italie depuis 1963',
-    heading: 'Broyeurs, Herses Rotatives et Machines Agricoles de Haute Robustesse.',
-    subtitle: 'Herses rotatives fixes et repliables, broyeurs, fraises rotatives, enfouisseurs de pierres et décompacteurs conçus pour tracteurs de 30 à 400 ch.',
-    cta: 'Découvrir les 13 Gammes'
+    cta: 'Découvrir les 13 Gammes',
+    slides: [
+      {
+        line1: 'Broyeurs Agricoles Italiens',
+        line2: 'pour Vignes, Vergers et Prés.',
+        subtitle: 'Broyeurs à fléaux compacts et moyens conçus à Vicenza pour un entretien net et régulier.',
+        bullet: 'Broyeurs pour Vignobles, Vergers et Pâturages'
+      },
+      {
+        line1: 'Herses Rotatives Robustes',
+        line2: 'pour Lits de Semences Nets.',
+        subtitle: 'Boîtiers multi-vitesses et rouleaux arrière fabriqués en interne pour tracteurs de 50 à 400 ch.',
+        bullet: 'Herses Rotatives Fixes et Repliables (50 - 400 ch)'
+      },
+      {
+        line1: 'Machines Repliables Larges',
+        line2: 'pour Grandes Exploitations.',
+        subtitle: 'Herses repliables, broyeurs de tiges et décompacteurs offrant un transport routier sûr.',
+        bullet: 'Broyeurs Grande Culture, Fraises et Décompacteurs'
+      }
+    ]
   }
 };
 
+let activeLang = 'EN';
 let selectedHp = 'all';
 let currentSlide = 0;
 let slideTimer = null;
@@ -323,14 +396,55 @@ function renderImporter(key) {
   });
 }
 
-function setHeroSlide(index) {
-  currentSlide = index;
+function updateHeroCopy(index, animateText) {
+  const pack = HERO_LANG[activeLang] || HERO_LANG.EN;
+  const slideData = pack.slides[index] || pack.slides[0];
+  const headingEl = document.getElementById('hero-heading');
+  const subtitleEl = document.getElementById('hero-subtitle');
+
+  const applyCopy = () => {
+    headingEl.innerHTML = `${slideData.line1}<br class="hero-br" /> ${slideData.line2}`;
+    subtitleEl.textContent = slideData.subtitle;
+  };
+
+  if (animateText) {
+    headingEl.classList.add('hero-copy-fade');
+    subtitleEl.classList.add('hero-copy-fade');
+    setTimeout(() => {
+      applyCopy();
+      headingEl.classList.remove('hero-copy-fade');
+      subtitleEl.classList.remove('hero-copy-fade');
+    }, 180);
+  } else {
+    applyCopy();
+  }
+
+  pack.slides.forEach((s, idx) => {
+    const label = document.getElementById(`ticker-text-${idx}`);
+    if (label) label.textContent = s.bullet;
+  });
+}
+
+function setHeroSlide(nextIndex) {
+  if (nextIndex === currentSlide) return;
+  const prevIndex = currentSlide;
+  currentSlide = nextIndex;
+
   document.querySelectorAll('.hero-slide-img').forEach((img) => {
-    img.classList.toggle('is-active', Number(img.getAttribute('data-slide')) === index);
+    img.classList.toggle('is-active', Number(img.getAttribute('data-slide')) === nextIndex);
   });
-  document.querySelectorAll('.slide-dot').forEach((dot) => {
-    dot.classList.toggle('is-active', Number(dot.getAttribute('data-goto')) === index);
+
+  document.querySelectorAll('.ticker-item').forEach((item) => {
+    const idx = Number(item.getAttribute('data-ticker'));
+    item.classList.remove('is-active', 'is-exiting');
+    if (idx === prevIndex) {
+      item.classList.add('is-exiting');
+    } else if (idx === nextIndex) {
+      item.classList.add('is-active');
+    }
   });
+
+  updateHeroCopy(nextIndex, true);
 }
 
 function openQuoteModal(title) {
@@ -384,29 +498,32 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
   });
 
-  // Hero slider controls + rotation
-  document.querySelectorAll('.slide-dot').forEach((dot) => {
-    dot.addEventListener('click', () => {
-      setHeroSlide(Number(dot.getAttribute('data-goto')));
+  // Hero animated bullet ticker + auto rotation
+  const tickerEl = document.getElementById('hero-ticker');
+  if (tickerEl) {
+    tickerEl.addEventListener('click', () => {
+      setHeroSlide((currentSlide + 1) % 3);
       if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        setHeroSlide((currentSlide + 1) % 3);
+      }, 4500);
     });
-  });
+  }
 
   slideTimer = setInterval(() => {
     setHeroSlide((currentSlide + 1) % 3);
-  }, 6000);
+  }, 4500);
 
   // Language buttons
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const code = btn.getAttribute('data-lang');
+      activeLang = btn.getAttribute('data-lang');
       document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      const copy = HERO_LANG[code] || HERO_LANG.EN;
+      const copy = HERO_LANG[activeLang] || HERO_LANG.EN;
       document.getElementById('hero-kicker').textContent = copy.kicker;
-      document.getElementById('hero-heading').textContent = copy.heading;
-      document.getElementById('hero-subtitle').textContent = copy.subtitle;
       document.getElementById('hero-cta-main').textContent = copy.cta;
+      updateHeroCopy(currentSlide, false);
     });
   });
 

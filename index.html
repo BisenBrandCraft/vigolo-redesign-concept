@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 
@@ -104,21 +104,31 @@
           <div class="hero-text-col">
             <span id="hero-kicker" class="hero-kicker">Made in Alonte (Vicenza), Italy Since 1963</span>
             <h1 id="hero-heading" class="hero-heading">
-              Agricultural Mulchers, Power Harrows &amp; Soil Implements Built for Heavy Work.
+              Italian Mulchers &amp; Mowers<br class="hero-br" /> Built for Farms &amp; Orchards.
             </h1>
             <p id="hero-subtitle" class="hero-subtitle">
-              Fixed and folding rotary harrows, flail shredders, high-body mulchers, rotary hoes, stone buriers, and subsoilers engineered in-house for 30 to 400 HP tractors.
+              Compact and medium flail shredders engineered in Vicenza for clean vineyard, orchard, and pasture care.
             </p>
 
             <div class="hero-cta-group">
-              <a href="#products" id="hero-cta-main" class="btn btn-red btn-lg">Explore All 13 Product Lines</a>
-              <a href="#catalogues" class="btn btn-outline-light btn-lg">Product Catalogue</a>
+              <a href="#products" id="hero-cta-main" class="btn btn-red">Explore All 13 Product Lines</a>
             </div>
 
-            <div class="hero-slide-controls" role="tablist" aria-label="Hero Image Switcher">
-              <button type="button" class="slide-dot is-active" data-goto="0">01 Vineyard &amp; Pasture Mulchers</button>
-              <button type="button" class="slide-dot" data-goto="1">02 Rotary Power Harrows</button>
-              <button type="button" class="slide-dot" data-goto="2">03 Broadacre Folding Systems</button>
+            <div id="hero-ticker" class="hero-feature-ticker" aria-live="polite" title="Click for next machine highlight">
+              <div class="ticker-track">
+                <div class="ticker-item is-active" data-ticker="0">
+                  <span class="ticker-bullet" aria-hidden="true"></span>
+                  <span class="ticker-label" id="ticker-text-0">Vineyard, Orchard &amp; Pasture Flail Mulchers</span>
+                </div>
+                <div class="ticker-item" data-ticker="1">
+                  <span class="ticker-bullet" aria-hidden="true"></span>
+                  <span class="ticker-label" id="ticker-text-1">Fixed &amp; Folding Rotary Power Harrows (50 - 400 HP)</span>
+                </div>
+                <div class="ticker-item" data-ticker="2">
+                  <span class="ticker-bullet" aria-hidden="true"></span>
+                  <span class="ticker-label" id="ticker-text-2">Broadacre Stalk Mulchers, Rotary Hoes &amp; Subsoilers</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -568,6 +578,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
