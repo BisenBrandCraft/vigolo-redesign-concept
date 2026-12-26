@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIGOLO S.r.l. — Italian Agricultural Mulchers, Power Harrows &amp; Tillage Since 1963</title>
+  <meta name="description" content="Explore Vigolo S.r.l. heavy-duty agricultural mulchers, folding power harrows, rotary hoes, stone buriers, and deep subsoilers. Match implements by tractor PTO horsepower." />
+  <meta property="og:title" content="VIGOLO S.r.l. — Global &amp; Australian Homepage Redesign Concept by Advarto" />
+  <meta property="og:description" content="Interactive B2B agricultural equipment homepage redesign with Tractor PTO Horsepower Matcher and Global Importer Routing." />
+  <meta property="og:image" content="assets/hero-mulcher.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Collapsible Pitch Presentation Switcher (Hideable via button or ?clean=1) -->
+  <div id="pitch-bar" class="pitch-bar">
+    <div class="container pitch-bar-inner">
+      <div class="pitch-brand">
+        <span class="pitch-square"></span>
+        <span>ADVARTO PITCH SHOWCASE · VIGOLO.COM REDESIGN</span>
+      </div>
+      <div class="pitch-controls">
+        <button id="btn-mode-redesign" type="button" class="pitch-tab is-active">
+          Redesigned Homepage
+        </button>
+        <button id="btn-mode-audit" type="button" class="pitch-tab">
+          Before vs. After UX Audit (6 Live Fixes)
+        </button>
+        <button id="btn-hide-pitch" type="button" class="pitch-hide-btn" title="Hide this presentation bar for pure client view">
+          Clean Preview ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: REDESIGNED VIGOLO HOMEPAGE ==================== -->
+  <div id="view-redesign" class="redesign-view">
+
+    <!-- Utility Bar -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-meta">
+          <span>Alonte (Vicenza), Italy · 28,000 m² Integrated Plant</span>
+          <span>·</span>
+          <span>75% International Export Production</span>
+        </div>
+        <div class="utility-actions">
+          <label for="lang-select" hidden>Select Language</label>
+          <select id="lang-select" class="lang-select" aria-label="Language selector">
+            <option value="EN">EN — English (Global / AU)</option>
+            <option value="IT">IT — Italiano (HQ)</option>
+            <option value="DE">DE — Deutsch</option>
+            <option value="FR">FR — Français</option>
+          </select>
+          <a href="#dealer-network" class="utility-link">Parts &amp; Service Support</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-lockup" aria-label="Vigolo S.r.l. Home">
+          <span class="vigolo-emblem">
+            <svg width="122" height="28" viewBox="0 0 122 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VIGOLO">
+              <rect x="1.5" y="1.5" width="119" height="25" rx="4" stroke="#FFFFFF" stroke-width="2.3" />
+              <text x="61" y="19.5" text-anchor="middle" fill="#FFFFFF" font-size="16.5" font-weight="800" letter-spacing="2.8" font-family="Plus Jakarta Sans, sans-serif">VIGOLO</text>
+            </svg>
+          </span>
+          <span class="brand-tagline">
+            <span class="brand-tagline-top">Since 1963</span>
+            <span class="brand-tagline-sub">Italian Mulching &amp; Tillage Systems</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#implement-finder" id="nav-implements">Implements</a>
+          <a href="#engineering-pillars" id="nav-engineering">Engineering</a>
+          <a href="#dealer-network" id="nav-importers">Global Importers</a>
+          <a href="#catalogues" id="nav-catalogues">Technical Brochures</a>
+        </nav>
+
+        <div class="header-ctas">
+          <a href="#dealer-network" class="btn btn-secondary">Find Dealer</a>
+          <button id="btn-header-quote" type="button" class="btn btn-primary">
+            Request Quote
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div>
+            <div id="hero-eyebrow" class="eyebrow">
+              Engineered in Vicenza, Italy · Proven Across Australian &amp; Global Farms
+            </div>
+            <h1 id="hero-title" class="hero-title">
+              Heavy-Duty Mulchers, Power Harrows &amp; Tillage Gear Built for Harsh Paddocks.
+            </h1>
+            <p id="hero-lead" class="hero-lead">
+              From 35 HP vineyard tractors to 400 HP broadacre contractors—every Vigolo rotor, gearbox, and folding chassis is designed in 3D CAD/CAM and robot-welded in-house for relentless multi-season reliability.
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat-box">
+                <div class="stat-value">60+ Yrs</div>
+                <div class="stat-label">Italian R&amp;D since 1963</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value">30–400 HP</div>
+                <div class="stat-label">Tractor PTO range</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value">50+ Nations</div>
+                <div class="stat-label">Stocked local dealers</div>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#implement-finder" id="hero-primary-cta" class="btn btn-primary btn-lg">
+                Match Implement to Tractor HP
+              </a>
+              <a href="#catalogues" class="btn btn-secondary btn-lg">
+                Download Series Brochures
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media-card">
+            <div class="hero-image-wrap">
+              <img src="assets/hero-mulcher.jpg" alt="Vigolo High-Body Agricultural Mulcher operating behind a tractor in golden pasture stubble" />
+            </div>
+            <div class="hero-spec-strip">
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 800;">TSL &amp; TDF-DT High-Body Mulcher Series</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Double-skin Hardox-grade chamber · Electronically balanced rotor · 2.5m – 3.2m</div>
+              </div>
+              <span class="spec-badge">110–260 HP PTO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE TRACTOR HP & IMPLEMENT SELECTOR -->
+      <section id="implement-finder" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 0.25rem;">Interactive Equipment Configurator</div>
+              <h2 class="section-title">Match Vigolo Implements by Tractor Horsepower &amp; Field Application</h2>
+            </div>
+            <div id="result-counter" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
+              Showing 6 core implement series
+            </div>
+          </div>
+
+          <div class="finder-panel">
+            <div class="finder-controls">
+              <div>
+                <div class="control-label">
+                  <span>1. Select Tractor PTO Power Range</span>
+                  <span id="hp-active-label" class="hp-readout">All (30–400 HP)</span>
+                </div>
+                <div class="hp-presets" role="group" aria-label="Tractor Horsepower Filter">
+                  <button type="button" class="hp-chip is-active" data-hp="all">All HP</button>
+                  <button type="button" class="hp-chip" data-hp="compact">30–80 HP</button>
+                  <button type="button" class="hp-chip" data-hp="utility">80–160 HP</button>
+                  <button type="button" class="hp-chip" data-hp="heavy">160–400 HP</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="category-select" class="control-label">
+                  <span>2. Filter by Implement Type</span>
+                </label>
+                <select id="category-select" class="filter-select">
+                  <option value="all">All Categories (Mulchers, Power Harrows, Tillage)</option>
+                  <option value="low-mulcher">Low-Body Mulchers (Pasture, Orchard &amp; Vineyard)</option>
+                  <option value="high-mulcher">High-Body &amp; Folding Mulchers (Heavy Stubble &amp; Tussock)</option>
+                  <option value="harrow">Fixed &amp; Folding Rotary Power Harrows</option>
+                  <option value="rotary">Rotary Hoes &amp; Stone Buriers</option>
+                  <option value="subsoiler">Deep Subsoilers &amp; Hardpan Rippers</option>
+                </select>
+              </div>
+
+              <div>
+                <button id="btn-reset-finder" type="button" class="btn btn-secondary" style="width: 100%;">
+                  Reset Filters
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="product-grid" class="product-grid">
+            <!-- Dynamically rendered via app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGINEERING PILLARS -->
+      <section id="engineering-pillars" class="section-block section-surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 0.25rem;">Why Contractors Trust Vigolo</div>
+              <h2 class="section-title">In-House Italian Manufacturing — Built to Outlast Tough Conditions</h2>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-num">01 / IN-HOUSE PLANT</div>
+              <h3 class="pillar-title">Robotic Welding &amp; CNC Machining</h3>
+              <p class="pillar-text">
+                Over 85% of mechanical assemblies, shafts, and frames are fabricated inside our 28,000 m² Alonte plant for tight tolerances.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-num">02 / 3D CAD/CAM R&amp;D</div>
+              <h3 class="pillar-title">Electronically Balanced Rotors</h3>
+              <p class="pillar-text">
+                High-inertia hammer and Y-flail rotors are precision balanced to eliminate driveline vibration and lower tractor fuel burn.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-num">03 / EXPORT-TESTED STEEL</div>
+              <h3 class="pillar-title">Tailored for Harsh Climates</h3>
+              <p class="pillar-text">
+                Co-engineered with international importers to handle rocky Mediterranean vineyards and unforgiving Australian tussock paddocks.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-num">04 / FAST PARTS SUPPLY</div>
+              <h3 class="pillar-title">Local Importer Parts Inventory</h3>
+              <p class="pillar-text">
+                Authorised regional distributors carry genuine flails, tines, seals, rollers, and gearbox components for rapid seasonal turnaround.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL IMPORTER & REGIONAL DEALER ROUTING -->
+      <section id="dealer-network" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 0.25rem;">Global Export &amp; Local Dealer Network</div>
+              <h2 class="section-title">Connect Directly With Your Authorised Regional Importer</h2>
+            </div>
+            <div class="region-tabs" role="tablist" aria-label="Regional Importer Selection">
+              <button type="button" class="region-tab is-active" data-region="au">Australia (Armour Group)</button>
+              <button type="button" class="region-tab" data-region="it">Italy &amp; Global HQ</button>
+              <button type="button" class="region-tab" data-region="eu">DACH &amp; France</button>
+            </div>
+          </div>
+
+          <div id="region-card" class="region-card">
+            <!-- Dynamically rendered via app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL BROCHURE & CATALOGUE HUB -->
+      <section id="catalogues" class="section-block section-surface">
+        <div class="container">
+          <div class="catalogue-box">
+            <div>
+              <div class="eyebrow" style="color: #ff6b70; margin-bottom: 0.2rem;">Print-to-Digital Technical Library</div>
+              <h2>Download High-Resolution Series Catalogues &amp; PTO Charts</h2>
+              <p>
+                Get complete PDF technical specifications for Vigolo High-Body Mulchers, Low-Body Pasture Mulchers, Folding Power Harrows, Rotary Hoes, Stone Buriers, and Deep Subsoilers.
+              </p>
+            </div>
+            <div>
+              <button id="btn-catalogue-pack" type="button" class="btn btn-primary btn-lg">
+                Download Full Catalogue Pack (PDF)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: BEFORE VS AFTER LIVE UX AUDIT ==================== -->
+  <section id="view-audit" class="audit-view" aria-label="Before and After UX Audit">
+    <div class="container">
+      <div class="audit-intro">
+        <div class="eyebrow" style="margin-bottom: 0.25rem;">Live Website Audit · vigolo.com/en/agricultural-machines</div>
+        <h2 class="section-title" style="margin-bottom: 0.5rem;">
+          6 Conversion &amp; Brand Fixes Addressed in This Homepage Redesign
+        </h2>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary); max-width: 75ch;">
+          Prepared by <strong>Rajpoot Talib (Advarto)</strong> — drawing directly on our prior experience designing Vigolo's Australian High-Body Mulcher, Low-Body Mulcher, Rotary Hoe, and Subsoiler catalogues.
+        </p>
+      </div>
+
+      <div class="audit-grid">
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <span class="audit-tag">01 · ENGLISH TERMINOLOGY</span>
+            <span class="audit-pill">Brand Credibility</span>
+          </div>
+          <div class="audit-before">
+            Current Live Site: <code>"Erpici rotary harrows"</code> · <code>"Why choosing us"</code> · <code>"Machines for the manufacture of the Earth"</code> · <code>"known for their strongness"</code>
+          </div>
+          <p class="audit-after">
+            <strong>Redesign Solution:</strong> Authentic OEM agricultural engineering terminology tailored for international contractors and English-speaking dealers across Australia, the UK, and North America.
+          </p>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <span class="audit-tag">02 · TRACTOR PTO HP MATCHER</span>
+            <span class="audit-pill">Buyer Journey</span>
+          </div>
+          <div class="audit-before">
+            Current Live Site: <code>13 static text links ("Hole diggers" listed twice) with no Horsepower filtering</code>
+          </div>
+          <p class="audit-after">
+            <strong>Redesign Solution:</strong> Interactive <strong>Tractor PTO Power Filter (30–80 HP, 80–160 HP, 160–400 HP)</strong> right on the homepage—matching how farmers and dealers actually specify implements.
+          </p>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <span class="audit-tag">03 · GLOBAL IMPORTER ROUTING</span>
+            <span class="audit-pill">75% Export Focus</span>
+          </div>
+          <div class="audit-before">
+            Current Live Site: <code>Displays only Italian landline &amp; fax (0444 436237); international stockists hidden</code>
+          </div>
+          <p class="audit-after">
+            <strong>Redesign Solution:</strong> Prominent <strong>Regional Importer Router</strong> connecting Australian farmers straight to Armour Group (Moss Vale, NSW) and routing global leads by territory.
+          </p>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <span class="audit-tag">04 · PRINT-TO-WEB SPEC BRIDGE</span>
+            <span class="audit-pill">Lead Generation</span>
+          </div>
+          <div class="audit-before">
+            Current Live Site: <code>Heavy PDFs separated from model comparison &amp; quote capture</code>
+          </div>
+          <p class="audit-after">
+            <strong>Redesign Solution:</strong> Instant working-width, PTO RPM, and HP comparison cards paired with 1-click PDF brochure &amp; local dealer price enquiries.
+          </p>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <span class="audit-tag">05 · ABOVE-THE-FOLD HIERARCHY</span>
+            <span class="audit-pill">First Impression</span>
+          </div>
+          <div class="audit-before">
+            Current Live Site: <code>Oversized header bar obscures hero photography with zero headline or primary CTA</code>
+          </div>
+          <p class="audit-after">
+            <strong>Redesign Solution:</strong> High-impact industrial hero showcasing Vigolo machinery in action, 3 instant proof metrics (60+ Yrs, 30–400 HP, 50+ Nations), and clear conversion CTAs.
+          </p>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <span class="audit-tag">06 · FIELD-DAY MOBILE UX</span>
+            <span class="audit-pill">Mobile Farmers</span>
+          </div>
+          <div class="audit-before">
+            Current Live Site: <code>Crowded "enitdefr" links &amp; heavy cookie wall blocking smartphone users in the paddock</code>
+          </div>
+          <p class="audit-after">
+            <strong>Redesign Solution:</strong> Fast, zero-bloat responsive cards built for farmers scanning QR codes on marquees and brochures at AgQuip, EIMA, and Agritechnica.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">VIGOLO S.r.l. Unipersonale</strong> · Via dell'Industria, 27/A — 36045 Alonte (VI), Italy · VAT IT02581040249
+      </div>
+      <div>
+        Homepage Redesign Concept by <strong style="color: var(--text-primary);">Rajpoot Talib — Advarto</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Dealer Quote & Spec Sheet Modal -->
+  <div id="quote-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 0.2rem;">Geo-Routed Dealer Enquiry</div>
+          <h3 id="modal-heading" style="margin: 0; font-size: 1.12rem; font-weight: 800;">Vigolo Implement Enquiry</h3>
+        </div>
+        <button id="btn-modal-close" type="button" class="btn btn-secondary" style="padding: 0.3rem 0.65rem; font-size: 0.76rem;">
+          Close
+        </button>
+      </div>
+
+      <p style="margin: 0 0 1rem; font-size: 0.82rem; color: var(--text-secondary);">
+        Enquiries automatically route to <strong>Armour Group Australia</strong> (<span style="font-family: var(--font-mono);">webleads@armourgroup.com.au</span>) for AU/NZ buyers or <strong>Vigolo Export Desk</strong> (<span style="font-family: var(--font-mono);">marketing@vigolo.com</span>) for Europe &amp; Rest of World.
+      </p>
+
+      <form id="demo-quote-form">
+        <div class="form-field">
+          <label for="input-tractor">Your Tractor Make &amp; PTO Horsepower</label>
+          <input id="input-tractor" type="text" placeholder="e.g., John Deere 6130M — 130 HP" required />
+        </div>
+        <div class="form-field">
+          <label for="input-location">Location / Territory</label>
+          <input id="input-location" type="text" value="New South Wales, Australia (Armour Group Territory)" required />
+        </div>
+        <div class="form-field">
+          <label for="input-email">Work Email or Mobile</label>
+          <input id="input-email" type="text" placeholder="farmer@property.com.au" required />
+        </div>
+
+        <div id="modal-success-msg" class="modal-success">
+          Demo Enquiry Dispatched! Qualified lead + PDF Technical Spec Sheet routed to regional distributor.
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-modal-cancel" type="button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Request Dealer Price &amp; PDF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
