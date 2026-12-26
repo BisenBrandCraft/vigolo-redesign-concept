@@ -414,14 +414,14 @@ input {
   background-color: #14171b;
   color: #ffffff;
   overflow: hidden;
-  min-height: 430px;
+  min-height: 475px;
   display: flex;
   align-items: center;
 }
 
 @media (min-width: 900px) {
   .hero-slider {
-    min-height: 495px;
+    min-height: 545px;
   }
 }
 
@@ -461,12 +461,12 @@ input {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-top: 2.75rem;
-  padding-bottom: 2.75rem;
+  padding-top: 3.1rem;
+  padding-bottom: 3.1rem;
 }
 
 .hero-text-col {
-  max-width: 560px;
+  max-width: 780px;
 }
 
 .hero-kicker {
@@ -483,9 +483,9 @@ input {
 }
 
 .hero-heading {
-  font-size: clamp(1.38rem, 2.05vw, 1.92rem);
+  font-size: clamp(1.6rem, 2.3vw, 2.4rem);
   font-weight: 800;
-  line-height: 1.24;
+  line-height: 1.18;
   letter-spacing: -0.02em;
   margin: 0 0 0.7rem;
   color: #ffffff;
@@ -502,12 +502,19 @@ input {
   }
 }
 
+/* Keep every slide heading locked to exactly 2 lines on desktop */
+@media (min-width: 1000px) {
+  .hero-heading {
+    white-space: nowrap;
+  }
+}
+
 .hero-subtitle {
-  font-size: 0.875rem;
-  line-height: 1.54;
+  font-size: 0.95rem;
+  line-height: 1.55;
   color: #dde2e9;
   margin: 0 0 1.35rem;
-  max-width: 455px;
+  max-width: 510px;
   transition: opacity 0.24s ease, transform 0.24s ease;
 }
 
