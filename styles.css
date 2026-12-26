@@ -4,8 +4,8 @@
    ========================================================================== */
 
 :root {
-  --vigolo-red: #d71920;
-  --vigolo-red-hover: #b31218;
+  --vigolo-red: #e50414;
+  --vigolo-red-hover: #be0310;
   --vigolo-red-soft: #fdf2f2;
 
   --bg-body: #f4f5f6;
@@ -250,26 +250,29 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 74px;
+  min-height: 76px;
 }
 
 .logo-box {
   background-color: var(--vigolo-red);
-  padding: 0.65rem 1.05rem;
-  border-radius: var(--radius-xs);
+  padding: 0;
+  border-radius: 0;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  line-height: 0;
 }
 
 .logo-box img {
-  height: 30px;
+  height: 62px;
   width: auto;
+  border-radius: 0;
+  display: block;
 }
 
 @media (min-width: 768px) {
   .logo-box img {
-    height: 34px;
+    height: 76px;
   }
 }
 
@@ -1009,14 +1012,17 @@ input {
 .footer-logo-badge {
   background-color: var(--vigolo-red);
   display: inline-flex;
-  padding: 0.5rem 0.85rem;
-  border-radius: var(--radius-xs);
-  margin-bottom: 1rem;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 1.1rem;
+  line-height: 0;
 }
 
 .footer-logo-badge img {
-  height: 26px;
+  height: 58px;
   width: auto;
+  border-radius: 0;
+  display: block;
 }
 
 .footer-heading {
