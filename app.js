@@ -705,6 +705,28 @@ document.addEventListener('DOMContentLoaded', () => {
     renderMachinery();
   });
 
+  // Company Heritage interactive 3-view photo showcase
+  const heritageTabs = document.querySelectorAll('.heritage-thumb[data-heritage-tab]');
+  const heritageImgs = document.querySelectorAll('.heritage-stage-img[data-heritage-img]');
+  const heritageCaption = document.getElementById('heritage-caption-text');
+
+  heritageTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetIdx = tab.getAttribute('data-heritage-tab');
+      heritageTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      heritageImgs.forEach((img) => {
+        img.classList.toggle('is-active', img.getAttribute('data-heritage-img') === targetIdx);
+      });
+      if (heritageCaption) {
+        heritageCaption.textContent = tab.getAttribute('data-caption') || '';
+      }
+    });
+  });
+
   // Importer tabs
   document.querySelectorAll('.imp-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
