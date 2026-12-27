@@ -487,15 +487,37 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('review-strip').classList.add('is-hidden');
   });
 
-  // Mobile nav drawer
+  // Mobile off-canvas side drawer
   const mobileBtn = document.getElementById('btn-mobile-menu');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const closeDrawerBtn = document.getElementById('btn-close-drawer');
+  const drawerQuoteBtn = document.getElementById('btn-drawer-quote');
+
+  function setDrawerOpen(isOpen) {
+    mobileDrawer.classList.toggle('is-open', isOpen);
+    drawerBackdrop.classList.toggle('is-open', isOpen);
+    mobileBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
   mobileBtn.addEventListener('click', () => {
-    const open = mobileDrawer.classList.toggle('is-open');
-    mobileBtn.setAttribute('aria-expanded', String(open));
+    setDrawerOpen(!mobileDrawer.classList.contains('is-open'));
+  });
+  closeDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+  drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+      setDrawerOpen(false);
+    }
   });
   mobileDrawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+    link.addEventListener('click', () => setDrawerOpen(false));
+  });
+  drawerQuoteBtn.addEventListener('click', () => {
+    setDrawerOpen(false);
+    openQuoteModal('Vigolo Equipment Quote Request');
   });
 
   // Hero animated bullet ticker + auto rotation
@@ -513,6 +535,41 @@ document.addEventListener('DOMContentLoaded', () => {
   slideTimer = setInterval(() => {
     setHeroSlide((currentSlide + 1) % 3);
   }, 4500);
+
+  // Mobile single-line Factory Credentials / Metrics rotator
+  let currentMetric = 0;
+  const metricItems = document.querySelectorAll('.metric-item[data-metric]');
+  function setMetricSlide(nextIndex) {
+    if (nextIndex === currentMetric || !metricItems.length) return;
+    const prevIndex = currentMetric;
+    currentMetric = nextIndex;
+    metricItems.forEach((item) => {
+      const idx = Number(item.getAttribute('data-metric'));
+      item.classList.remove('is-metric-active', 'is-metric-exiting');
+      if (idx === prevIndex) {
+        item.classList.add('is-metric-exiting');
+      } else if (idx === nextIndex) {
+        item.classList.add('is-metric-active');
+      }
+    });
+  }
+
+  let metricTimer = setInterval(() => {
+    setMetricSlide((currentMetric + 1) % metricItems.length);
+  }, 3000);
+
+  const metricsStripEl = document.getElementById('metrics-strip');
+  if (metricsStripEl) {
+    metricsStripEl.addEventListener('click', () => {
+      if (window.innerWidth < 820) {
+        setMetricSlide((currentMetric + 1) % metricItems.length);
+        clearInterval(metricTimer);
+        metricTimer = setInterval(() => {
+          setMetricSlide((currentMetric + 1) % metricItems.length);
+        }, 3000);
+      }
+    });
+  }
 
   // Language buttons
   document.querySelectorAll('.lang-btn').forEach((btn) => {

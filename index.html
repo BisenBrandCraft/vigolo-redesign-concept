@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
@@ -34,8 +34,6 @@
       <div class="top-contacts">
         <a href="mailto:info@vigolo.com">info@vigolo.com</a>
         <a href="tel:+390444436247">Tel: +39 0444 436247</a>
-        <span>Fax: +39 0444 436237</span>
-        <span>Alonte (VI), Italy</span>
       </div>
       <div class="top-right">
         <a href="https://vigolo.iasportal.com/" target="_blank" rel="noopener" class="top-portal-link">
@@ -69,23 +67,63 @@
       </nav>
 
       <div class="header-actions">
-        <button id="btn-top-quote" type="button" class="btn btn-red">Request Quote</button>
-        <button id="btn-mobile-menu" type="button" class="mobile-menu-toggle" aria-expanded="false">
-          Menu
+        <button id="btn-top-quote" type="button" class="btn btn-red header-quote-btn">Request Quote</button>
+        <button id="btn-mobile-menu" type="button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
-
-    <nav id="mobile-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
-      <a href="#top">Home</a>
-      <a href="#products">Products (All 13 Lines)</a>
-      <a href="#catalogues">Product Catalogue</a>
-      <a href="#company">Company (Since 1963)</a>
-      <a href="https://vigolo.iasportal.com/" target="_blank" rel="noopener">Spare Parts Portal</a>
-      <a href="#events">Events and Fairs</a>
-      <a href="#contacts">Info &amp; Global Dealers</a>
-    </nav>
   </header>
+
+  <!-- Mobile Off-Canvas Side Drawer Menu -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-side-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <a href="#top" class="logo-box drawer-logo" aria-label="VIGOLO Srl Home">
+        <img src="assets/vigolo-logo-hd.png" alt="VIGOLO" width="2000" height="818" />
+      </a>
+      <button id="btn-close-drawer" type="button" class="drawer-close-btn" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile Menu Links">
+        <a href="#top">Home</a>
+        <a href="#products">Products (All 13 Lines)</a>
+        <a href="#catalogues">Product Catalogue</a>
+        <a href="#company">Company (Since 1963)</a>
+        <a href="https://vigolo.iasportal.com/" target="_blank" rel="noopener">Spare Parts Portal</a>
+        <a href="#events">Events and Fairs</a>
+        <a href="#contacts">Info &amp; Global Dealers</a>
+      </nav>
+
+      <div class="drawer-cta-wrap">
+        <button id="btn-drawer-quote" type="button" class="btn btn-red drawer-quote-btn">
+          Request Quote
+        </button>
+      </div>
+
+      <div class="drawer-factory-info">
+        <div class="drawer-info-title">Factory Headquarters</div>
+        <div class="drawer-info-name">VIGOLO Srl Unipersonale</div>
+        <div class="drawer-info-line">Via dell'Industria, 27/A</div>
+        <div class="drawer-info-line">36045 Alonte (VI), Italy</div>
+        <div class="drawer-info-links">
+          <a href="mailto:info@vigolo.com">Email: info@vigolo.com</a>
+          <a href="tel:+390444436247">Tel: +39 0444 436247</a>
+          <span>Fax: +39 0444 436237</span>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- ==================== MAIN WEBSITE VIEW ==================== -->
   <div id="main-site-wrapper" class="main-site-wrapper">
@@ -144,21 +182,21 @@
       </section>
 
       <!-- FACTORY CREDENTIALS STRIP -->
-      <div class="metrics-strip">
+      <div id="metrics-strip" class="metrics-strip">
         <div class="container metrics-grid">
-          <div class="metric-item">
+          <div class="metric-item is-metric-active" data-metric="0">
             <div class="metric-num">Since 1963</div>
             <div class="metric-caption">Founded by Luigi Vigolo in Vicenza</div>
           </div>
-          <div class="metric-item">
+          <div class="metric-item" data-metric="1">
             <div class="metric-num">28,000 m²</div>
             <div class="metric-caption">Manufacturing facility in Alonte</div>
           </div>
-          <div class="metric-item">
+          <div class="metric-item" data-metric="2">
             <div class="metric-num">30 - 400 HP</div>
             <div class="metric-caption">Tractor PTO implement coverage</div>
           </div>
-          <div class="metric-item">
+          <div class="metric-item" data-metric="3">
             <div class="metric-num">75% Export</div>
             <div class="metric-caption">Trusted across Europe, Australia &amp; worldwide</div>
           </div>
@@ -587,6 +625,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
