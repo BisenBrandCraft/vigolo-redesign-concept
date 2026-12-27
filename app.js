@@ -571,16 +571,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Language buttons
+  // Language buttons (synced across desktop top bar & mobile side drawer)
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeLang = btn.getAttribute('data-lang');
-      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-lang') === activeLang);
+      });
+      document.documentElement.lang = activeLang.toLowerCase();
       const copy = HERO_LANG[activeLang] || HERO_LANG.EN;
       document.getElementById('hero-kicker').textContent = copy.kicker;
       document.getElementById('hero-cta-main').textContent = copy.cta;
       updateHeroCopy(currentSlide, false);
+      if (btn.classList.contains('drawer-lang-btn') && mobileDrawer.classList.contains('is-open')) {
+        setTimeout(() => setDrawerOpen(false), 180);
+      }
     });
   });
 
