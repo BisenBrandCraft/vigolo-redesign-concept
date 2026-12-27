@@ -215,7 +215,7 @@ const HERO_LANG = {
       {
         line1: 'Italian Mulchers & Mowers',
         line2: 'Built for Farms & Orchards.',
-        subtitle: 'Compact and medium flail shredders engineered in Vicenza for clean vineyard, orchard, and pasture care.',
+        subtitle: 'Compact and medium flail shredders built in Vicenza for vineyard, orchard, and pasture care.',
         bullet: 'Vineyard, Orchard & Pasture Flail Mulchers'
       },
       {
@@ -444,6 +444,10 @@ function setHeroSlide(nextIndex) {
     }
   });
 
+  document.querySelectorAll('.hero-mobile-dot').forEach((dot) => {
+    dot.classList.toggle('is-active', Number(dot.getAttribute('data-hero-dot')) === nextIndex);
+  });
+
   updateHeroCopy(nextIndex, true);
 }
 
@@ -520,21 +524,60 @@ document.addEventListener('DOMContentLoaded', () => {
     openQuoteModal('Vigolo Equipment Quote Request');
   });
 
-  // Hero animated bullet ticker + auto rotation
+  // Hero animated bullet ticker + mobile dots + touch swipe + auto rotation
+  function restartHeroTimer() {
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(() => {
+      setHeroSlide((currentSlide + 1) % 3);
+    }, 4500);
+  }
+
   const tickerEl = document.getElementById('hero-ticker');
   if (tickerEl) {
     tickerEl.addEventListener('click', () => {
       setHeroSlide((currentSlide + 1) % 3);
-      if (slideTimer) clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        setHeroSlide((currentSlide + 1) % 3);
-      }, 4500);
+      restartHeroTimer();
     });
   }
 
-  slideTimer = setInterval(() => {
-    setHeroSlide((currentSlide + 1) % 3);
-  }, 4500);
+  document.querySelectorAll('.hero-mobile-dot').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-hero-dot'));
+      setHeroSlide(idx);
+      restartHeroTimer();
+    });
+  });
+
+  const heroSection = document.querySelector('.hero-slider');
+  if (heroSection) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    heroSection.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    heroSection.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const next = dx < 0 ? (currentSlide + 1) % 3 : (currentSlide + 2) % 3;
+          setHeroSlide(next);
+          restartHeroTimer();
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  restartHeroTimer();
 
   // Mobile single-line Factory Credentials / Metrics rotator
   let currentMetric = 0;
