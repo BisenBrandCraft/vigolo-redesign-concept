@@ -7,12 +7,12 @@
   <meta name="description" content="VIGOLO Srl agricultural machinery: fixed and folding rotary harrows, flail mulchers, shredders, rotary hoes, stone buriers, subsoilers, seeders, and hole diggers made in Alonte (Vicenza), Italy." />
   <meta property="og:title" content="VIGOLO Srl | Agricultural Machinery Since 1963" />
   <meta property="og:description" content="Italian rotary harrows, high-body and low-body mulchers, shredders, rotary hoes, and subsoilers built in Alonte (VI), Italy." />
-  <meta property="og:image" content="assets/slide2.webp" />
+  <meta property="og:image" content="assets/Vigolo_Header_01D.webp" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -91,12 +91,21 @@
   <div id="main-site-wrapper" class="main-site-wrapper">
     <main id="top">
 
-      <!-- HERO SLIDER WITH ORIGINAL VIGOLO FIELD PHOTOGRAPHY -->
+      <!-- HERO SLIDER WITH ORIGINAL VIGOLO FIELD PHOTOGRAPHY (DESKTOP & MOBILE COMPOSITIONS) -->
       <section class="hero-slider" aria-label="Featured Agricultural Machinery">
         <div class="hero-bg-layer">
-          <img src="assets/slide2.webp" alt="Vigolo vineyard and orchard mulcher working behind tractor" class="hero-slide-img is-active" data-slide="0" />
-          <img src="assets/slide1.webp" alt="Vigolo folding rotary power harrow preparing seedbed" class="hero-slide-img" data-slide="1" />
-          <img src="assets/slide3.webp" alt="Vigolo wide folding power harrow operating in open broadacre field" class="hero-slide-img" data-slide="2" />
+          <picture class="hero-slide is-active" data-slide="0">
+            <source media="(min-width: 768px)" srcset="assets/Vigolo_Header_01D.webp" />
+            <img src="assets/Vigolo_Header_01M.webp" alt="Vigolo folding rotary power harrow preparing seedbed" class="hero-slide-img" fetchpriority="high" />
+          </picture>
+          <picture class="hero-slide" data-slide="1">
+            <source media="(min-width: 768px)" srcset="assets/Vigolo_Header_02D.webp" />
+            <img src="assets/Vigolo_Header_02M.webp" alt="Vigolo vineyard and orchard mulcher working behind tractor" class="hero-slide-img" />
+          </picture>
+          <picture class="hero-slide" data-slide="2">
+            <source media="(min-width: 768px)" srcset="assets/Vigolo_Header_03D.webp" />
+            <img src="assets/Vigolo_Header_03M.webp" alt="Vigolo wide folding power harrow operating in open broadacre field" class="hero-slide-img" />
+          </picture>
           <div class="hero-scrim"></div>
         </div>
 
@@ -104,10 +113,10 @@
           <div class="hero-text-col">
             <span id="hero-kicker" class="hero-kicker">Made in Alonte (Vicenza), Italy Since 1963</span>
             <h1 id="hero-heading" class="hero-heading">
-              Italian Mulchers &amp; Mowers<br class="hero-br" /> Built for Farms &amp; Orchards.
+              Precision Rotary Harrows<br class="hero-br" /> for Single-Pass Seedbeds.
             </h1>
             <p id="hero-subtitle" class="hero-subtitle">
-              Compact and medium flail shredders engineered in Vicenza for clean vineyard, orchard, and pasture care.
+              In-house multi-speed gearboxes and rear packer rollers built for tractors from 50 to 400 HP.
             </p>
 
             <div class="hero-cta-group">
@@ -118,11 +127,11 @@
               <div class="ticker-track">
                 <div class="ticker-item is-active" data-ticker="0">
                   <span class="ticker-bullet" aria-hidden="true"></span>
-                  <span class="ticker-label" id="ticker-text-0">Vineyard, Orchard &amp; Pasture Flail Mulchers</span>
+                  <span class="ticker-label" id="ticker-text-0">Fixed &amp; Folding Rotary Power Harrows (50 - 400 HP)</span>
                 </div>
                 <div class="ticker-item" data-ticker="1">
                   <span class="ticker-bullet" aria-hidden="true"></span>
-                  <span class="ticker-label" id="ticker-text-1">Fixed &amp; Folding Rotary Power Harrows (50 - 400 HP)</span>
+                  <span class="ticker-label" id="ticker-text-1">Vineyard, Orchard &amp; Pasture Flail Mulchers</span>
                 </div>
                 <div class="ticker-item" data-ticker="2">
                   <span class="ticker-bullet" aria-hidden="true"></span>
@@ -578,6 +587,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

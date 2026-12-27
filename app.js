@@ -207,16 +207,16 @@ const HERO_LANG = {
     cta: 'Explore All 13 Product Lines',
     slides: [
       {
-        line1: 'Italian Mulchers & Mowers',
-        line2: 'Built for Farms & Orchards.',
-        subtitle: 'Compact and medium flail shredders engineered in Vicenza for clean vineyard, orchard, and pasture care.',
-        bullet: 'Vineyard, Orchard & Pasture Flail Mulchers'
-      },
-      {
         line1: 'Precision Rotary Harrows',
         line2: 'for Single-Pass Seedbeds.',
         subtitle: 'In-house multi-speed gearboxes and rear packer rollers built for tractors from 50 to 400 HP.',
         bullet: 'Fixed & Folding Rotary Power Harrows (50 - 400 HP)'
+      },
+      {
+        line1: 'Italian Mulchers & Mowers',
+        line2: 'Built for Farms & Orchards.',
+        subtitle: 'Compact and medium flail shredders engineered in Vicenza for clean vineyard, orchard, and pasture care.',
+        bullet: 'Vineyard, Orchard & Pasture Flail Mulchers'
       },
       {
         line1: 'Hydraulic Folding Implements',
@@ -231,16 +231,16 @@ const HERO_LANG = {
     cta: 'Scopri Tutte le 13 Gamme',
     slides: [
       {
-        line1: 'Trinciatrici e Trinciasarmenti',
-        line2: 'per Vigneti, Frutteti e Prati.',
-        subtitle: 'Trinciatrici compatte e medie progettate a Vicenza per una gestione pulita del verde agricolo.',
-        bullet: 'Trinciasarmenti per Vigneti, Frutteti e Pascoli'
-      },
-      {
         line1: 'Erpici Rotanti di Precisione',
         line2: 'per Letti di Semina Uniformi.',
         subtitle: 'Scatole ingranaggi multispeed e rulli posteriori costruiti internamente per trattori da 50 a 400 CV.',
         bullet: 'Erpici Rotanti Fissi e Pieghevoli (50 - 400 CV)'
+      },
+      {
+        line1: 'Trinciatrici e Trinciasarmenti',
+        line2: 'per Vigneti, Frutteti e Prati.',
+        subtitle: 'Trinciatrici compatte e medie progettate a Vicenza per una gestione pulita del verde agricolo.',
+        bullet: 'Trinciasarmenti per Vigneti, Frutteti e Pascoli'
       },
       {
         line1: 'Macchine Pieghevoli Idrauliche',
@@ -255,16 +255,16 @@ const HERO_LANG = {
     cta: 'Alle 13 Produktlinien Ansehen',
     slides: [
       {
-        line1: 'Italienische Mulchgeräte',
-        line2: 'für Weinbau, Obst und Weide.',
-        subtitle: 'Kompakte und mittlere Schlegelmulcher aus Vicenza für saubere Flächenpflege im Dauereinsatz.',
-        bullet: 'Schlegelmulcher für Weinberge, Obstbau und Weiden'
-      },
-      {
         line1: 'Präzise Kreiseleggen für',
         line2: 'Optimale Saatbettbereitung.',
         subtitle: 'Eigene Schaltgetriebe und Nachlaufwalzen, ausgelegt für Traktoren von 50 bis 400 PS.',
         bullet: 'Starre und Klappbare Kreiseleggen (50 - 400 PS)'
+      },
+      {
+        line1: 'Italienische Mulchgeräte',
+        line2: 'für Weinbau, Obst und Weide.',
+        subtitle: 'Kompakte und mittlere Schlegelmulcher aus Vicenza für saubere Flächenpflege im Dauereinsatz.',
+        bullet: 'Schlegelmulcher für Weinberge, Obstbau und Weiden'
       },
       {
         line1: 'Hydraulisch Klappbare Technik',
@@ -279,16 +279,16 @@ const HERO_LANG = {
     cta: 'Découvrir les 13 Gammes',
     slides: [
       {
-        line1: 'Broyeurs Agricoles Italiens',
-        line2: 'pour Vignes, Vergers et Prés.',
-        subtitle: 'Broyeurs à fléaux compacts et moyens conçus à Vicenza pour un entretien net et régulier.',
-        bullet: 'Broyeurs pour Vignobles, Vergers et Pâturages'
-      },
-      {
         line1: 'Herses Rotatives Robustes',
         line2: 'pour Lits de Semences Nets.',
         subtitle: 'Boîtiers multi-vitesses et rouleaux arrière fabriqués en interne pour tracteurs de 50 à 400 ch.',
         bullet: 'Herses Rotatives Fixes et Repliables (50 - 400 ch)'
+      },
+      {
+        line1: 'Broyeurs Agricoles Italiens',
+        line2: 'pour Vignes, Vergers et Prés.',
+        subtitle: 'Broyeurs à fléaux compacts et moyens conçus à Vicenza pour un entretien net et régulier.',
+        bullet: 'Broyeurs pour Vignobles, Vergers et Pâturages'
       },
       {
         line1: 'Machines Repliables Larges',
@@ -430,8 +430,8 @@ function setHeroSlide(nextIndex) {
   const prevIndex = currentSlide;
   currentSlide = nextIndex;
 
-  document.querySelectorAll('.hero-slide-img').forEach((img) => {
-    img.classList.toggle('is-active', Number(img.getAttribute('data-slide')) === nextIndex);
+  document.querySelectorAll('.hero-slide').forEach((slide) => {
+    slide.classList.toggle('is-active', Number(slide.getAttribute('data-slide')) === nextIndex);
   });
 
   document.querySelectorAll('.ticker-item').forEach((item) => {
