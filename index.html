@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 
@@ -265,17 +265,104 @@
                 </div>
               </div>
 
-              <div>
-                <label for="group-filter" class="filter-label">
+              <div class="filter-family-col">
+                <div class="filter-label" id="group-filter-label">
                   <span>2. Equipment Family</span>
-                </label>
-                <select id="group-filter" class="select-input">
-                  <option value="all">All 13 Vigolo Product Lines</option>
-                  <option value="mulchers">Mulchers, Shredders &amp; Forestry</option>
-                  <option value="harrows">Fixed &amp; Folding Rotary Power Harrows</option>
-                  <option value="tillage">Rotary Hoes, Subsoilers, Cultivators &amp; Rollers</option>
-                  <option value="seeding">Seeders &amp; Hole Diggers</option>
-                </select>
+                  <span id="family-status" class="family-status-tag">All Families</span>
+                </div>
+                <div id="custom-group-select" class="custom-select">
+                  <input type="hidden" id="group-filter" value="all" />
+                  <button
+                    type="button"
+                    id="group-select-trigger"
+                    class="custom-select-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-labelledby="group-filter-label group-select-label"
+                  >
+                    <span class="custom-select-value">
+                      <span class="custom-select-dot" aria-hidden="true"></span>
+                      <span id="group-select-label" class="custom-select-text">All 13 Vigolo Product Lines</span>
+                    </span>
+                    <span class="custom-select-meta">
+                      <span id="group-select-badge" class="custom-select-badge">13 Lines</span>
+                      <span class="custom-select-arrow" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </span>
+                    </span>
+                  </button>
+
+                  <ul
+                    id="group-select-menu"
+                    class="custom-select-menu"
+                    role="listbox"
+                    aria-labelledby="group-filter-label"
+                    tabindex="-1"
+                  >
+                    <li class="custom-select-option is-selected" role="option" aria-selected="true" data-value="all" data-badge="13 Lines" data-status="All Families">
+                      <span class="opt-main">
+                        <span class="opt-title">All 13 Vigolo Product Lines</span>
+                        <span class="opt-sub">Complete PTO &amp; 3-point implement range (30 - 400 HP)</span>
+                      </span>
+                      <span class="opt-right">
+                        <span class="opt-count">13 Lines</span>
+                        <svg class="opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="mulchers" data-badge="5 Lines" data-status="Mulchers">
+                      <span class="opt-main">
+                        <span class="opt-title">Mulchers, Shredders &amp; Forestry</span>
+                        <span class="opt-sub">Low-body, high-body, folding, offset side &amp; forestry rotors</span>
+                      </span>
+                      <span class="opt-right">
+                        <span class="opt-count">5 Lines</span>
+                        <svg class="opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="harrows" data-badge="2 Lines" data-status="Power Harrows">
+                      <span class="opt-main">
+                        <span class="opt-title">Fixed &amp; Folding Rotary Power Harrows</span>
+                        <span class="opt-sub">Multi-speed gearboxes &amp; packer rollers (50 - 400 HP)</span>
+                      </span>
+                      <span class="opt-right">
+                        <span class="opt-count">2 Lines</span>
+                        <svg class="opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="tillage" data-badge="4 Lines" data-status="Tillage">
+                      <span class="opt-main">
+                        <span class="opt-title">Rotary Hoes, Subsoilers, Cultivators &amp; Rollers</span>
+                        <span class="opt-sub">Stone buriers, deep rippers, seedbed finishers &amp; rollers</span>
+                      </span>
+                      <span class="opt-right">
+                        <span class="opt-count">4 Lines</span>
+                        <svg class="opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="seeding" data-badge="2 Lines" data-status="Seeding &amp; Augers">
+                      <span class="opt-main">
+                        <span class="opt-title">Seeders &amp; Hole Diggers</span>
+                        <span class="opt-sub">Combined power-harrow seed drills &amp; PTO earth augers</span>
+                      </span>
+                      <span class="opt-right">
+                        <span class="opt-count">2 Lines</span>
+                        <svg class="opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
               </div>
 
               <div>
@@ -659,6 +746,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

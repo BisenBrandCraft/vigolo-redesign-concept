@@ -1129,15 +1129,234 @@ input {
   color: #ffffff;
 }
 
-.select-input {
+.family-status-tag {
+  font-family: var(--font-mono);
+  color: var(--vigolo-red);
+}
+
+.filter-family-col {
+  min-width: 0;
+}
+
+/* ---------- Custom Vigolo-Branded Dropdown ---------- */
+.custom-select {
+  position: relative;
   width: 100%;
-  padding: 0.58rem 0.75rem;
+  z-index: 45;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.62rem 0.45rem 0.78rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-mid);
+  border-left: 3px solid var(--vigolo-red);
   background-color: var(--bg-body);
   color: var(--text-dark);
-  font-size: 0.85rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.custom-select-trigger:hover {
+  background-color: var(--bg-white);
+  border-color: var(--text-dark);
+  border-left-color: var(--vigolo-red);
+}
+
+.custom-select.is-open .custom-select-trigger,
+.custom-select-trigger:focus-visible {
+  outline: none;
+  background-color: var(--bg-white);
+  border-color: var(--vigolo-red);
+  box-shadow: 0 0 0 3px rgba(229, 4, 20, 0.13);
+}
+
+.custom-select-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.custom-select-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vigolo-red);
+  flex-shrink: 0;
+}
+
+.custom-select-text {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.custom-select-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+}
+
+.custom-select-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  background-color: var(--bg-charcoal);
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.custom-select.is-filtered .custom-select-badge {
+  background-color: var(--vigolo-red);
+}
+
+.custom-select-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  color: var(--text-body);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, background-color 0.16s ease;
+}
+
+.custom-select.is-open .custom-select-arrow {
+  transform: rotate(180deg);
+  color: var(--vigolo-red);
+  background-color: var(--vigolo-red-soft);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background-color: var(--bg-white);
+  border: 1px solid #cfd5de;
+  border-top: 3px solid var(--vigolo-red);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 42px rgba(15, 18, 24, 0.2), 0 4px 12px rgba(15, 18, 24, 0.08);
+  padding: 0.38rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.99);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s;
+}
+
+@media (min-width: 860px) {
+  .custom-select-menu {
+    min-width: 395px;
+  }
+}
+
+.custom-select.is-open .custom-select-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.custom-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.58rem 0.7rem;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.custom-select-option:hover,
+.custom-select-option.is-focused {
+  background-color: #f4f6f9;
+  border-left-color: rgba(229, 4, 20, 0.45);
+}
+
+.opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.opt-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.28;
+}
+
+.opt-sub {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  line-height: 1.32;
+}
+
+.opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.opt-count {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.16rem 0.45rem;
+  border-radius: 3px;
+  background-color: #eef1f5;
+  color: var(--text-body);
+  white-space: nowrap;
+}
+
+.opt-check {
+  opacity: 0;
+  color: var(--vigolo-red);
+  transform: scale(0.85);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.custom-select-option.is-selected {
+  background-color: var(--vigolo-red-soft);
+  border-left-color: var(--vigolo-red);
+}
+
+.custom-select-option.is-selected .opt-title {
+  color: var(--vigolo-red);
+  font-weight: 800;
+}
+
+.custom-select-option.is-selected .opt-count {
+  background-color: var(--vigolo-red);
+  color: #ffffff;
+}
+
+.custom-select-option.is-selected .opt-check {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* ---------- 13 Original Vigolo Machinery Cards ---------- */

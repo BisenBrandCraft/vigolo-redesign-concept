@@ -599,11 +599,106 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.getElementById('group-filter').addEventListener('change', renderMachinery);
+  // Custom Vigolo-branded Equipment Family dropdown
+  const customSelect = document.getElementById('custom-group-select');
+  const groupInput = document.getElementById('group-filter');
+  const selectTrigger = document.getElementById('group-select-trigger');
+  const selectLabel = document.getElementById('group-select-label');
+  const selectBadge = document.getElementById('group-select-badge');
+  const familyStatus = document.getElementById('family-status');
+  const selectOptions = Array.from(customSelect.querySelectorAll('.custom-select-option'));
+  let focusedOptionIndex = 0;
+
+  function setCustomDropdownOpen(isOpen) {
+    customSelect.classList.toggle('is-open', isOpen);
+    selectTrigger.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) {
+      selectOptions.forEach((opt) => opt.classList.remove('is-focused'));
+    } else {
+      const currentIdx = selectOptions.findIndex((opt) => opt.classList.contains('is-selected'));
+      focusedOptionIndex = currentIdx >= 0 ? currentIdx : 0;
+      selectOptions.forEach((opt, idx) => opt.classList.toggle('is-focused', idx === focusedOptionIndex));
+    }
+  }
+
+  function setEquipmentFamily(val, shouldRender) {
+    const target = selectOptions.find((opt) => opt.getAttribute('data-value') === val) || selectOptions[0];
+    const nextVal = target.getAttribute('data-value');
+    groupInput.value = nextVal;
+    selectLabel.textContent = target.querySelector('.opt-title').textContent;
+    selectBadge.textContent = target.getAttribute('data-badge');
+    if (familyStatus) {
+      familyStatus.textContent = target.getAttribute('data-status');
+    }
+    customSelect.classList.toggle('is-filtered', nextVal !== 'all');
+    selectOptions.forEach((opt) => {
+      const active = opt === target;
+      opt.classList.toggle('is-selected', active);
+      opt.setAttribute('aria-selected', String(active));
+    });
+    if (shouldRender) {
+      renderMachinery();
+    }
+  }
+
+  selectTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setCustomDropdownOpen(!customSelect.classList.contains('is-open'));
+  });
+
+  selectOptions.forEach((opt) => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setEquipmentFamily(opt.getAttribute('data-value'), true);
+      setCustomDropdownOpen(false);
+    });
+  });
+
+  selectTrigger.addEventListener('keydown', (e) => {
+    const isOpen = customSelect.classList.contains('is-open');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!isOpen) {
+        setCustomDropdownOpen(true);
+      } else {
+        focusedOptionIndex = (focusedOptionIndex + 1) % selectOptions.length;
+        selectOptions.forEach((opt, idx) => opt.classList.toggle('is-focused', idx === focusedOptionIndex));
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!isOpen) {
+        setCustomDropdownOpen(true);
+      } else {
+        focusedOptionIndex = (focusedOptionIndex - 1 + selectOptions.length) % selectOptions.length;
+        selectOptions.forEach((opt, idx) => opt.classList.toggle('is-focused', idx === focusedOptionIndex));
+      }
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!isOpen) {
+        setCustomDropdownOpen(true);
+      } else {
+        const chosen = selectOptions[focusedOptionIndex];
+        if (chosen) {
+          setEquipmentFamily(chosen.getAttribute('data-value'), true);
+        }
+        setCustomDropdownOpen(false);
+      }
+    } else if (e.key === 'Escape' && isOpen) {
+      e.preventDefault();
+      setCustomDropdownOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!customSelect.contains(e.target) && customSelect.classList.contains('is-open')) {
+      setCustomDropdownOpen(false);
+    }
+  });
 
   document.getElementById('btn-reset').addEventListener('click', () => {
     selectedHp = 'all';
-    document.getElementById('group-filter').value = 'all';
+    setEquipmentFamily('all', false);
+    setCustomDropdownOpen(false);
     document.querySelectorAll('.hp-btn').forEach((b) => {
       b.classList.toggle('is-active', b.getAttribute('data-hp') === 'all');
     });
